@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبر نفسك — عرض قبل وبعد</title>
+<link rel="stylesheet" href="assets/demo.css">
+</head>
+<body data-page="quiz" data-root="">
+<main id="main" class="bad-frame bad-content" tabindex="-1">
+  <h1><span aria-hidden="true">🎯 </span>اختبر نفسك: هل تميّز الموقع المتاح؟</h1>
+  <p>اختر الإجابة الصحيحة لكل سؤال، وستعرف فورًا إن كانت صحيحة. بجانب كل سؤال رابط <strong>«شاهد المثال»</strong> يفتح المثال في الموقع.</p>
+  <p class="quiz-score" id="score" role="status">النتيجة: 0 من 12</p>
+  <div class="quiz-progress" aria-hidden="true"><span id="bar"></span></div>
+  <form id="quiz"></form>
+  <p id="final" class="bad-note-box" role="status" hidden></p>
+  <p><button type="button" class="bad-btn" id="again">ابدأ من جديد</button></p>
+</main>
+<script src="assets/wcag.js"></script>
+<script src="assets/annotations.js"></script>
+<script src="assets/demo.js"></script>
+<script>
+(function () {
+  "use strict";
+  // [المفهوم، السؤال، الخيارات، رقم الإجابة الصحيحة، الشرح، رابط المثال]
+  var Q = [
+    ["العلامات البديلة (alt)", "ما وظيفة النص البديل (alt) للصورة؟",
+      ["يجعل الصورة أكبر.", "يصف الصورة لمن لا يراها، فيقرؤه قارئ الشاشة.", "يغيّر لون الصورة."], 1,
+      "النص البديل يقرؤه قارئ الشاشة، ويظهر مكان الصورة إذا لم تُحمَّل.", "before/home.html?ann=1#bad-note-2"],
+    ["التباين واللون", "عنوان صندوق «أمسية على السطح» رمادي غامق على خلفية رمادية. من يتأثر أكثر؟",
+      ["ضعاف البصر.", "مستخدمو الفأرة فقط.", "لا أحد."], 0,
+      "التباين الضعيف بين النص والخلفية يجعل القراءة صعبة على ضعاف البصر وكبار السن.", "before/template.html?ann=1#bad-note-10"],
+    ["لوحة المفاتيح", "لماذا لا يستطيع مستخدم لوحة المفاتيح استخدام القائمة الرئيسية في الموقع غير المتاح؟",
+      ["لأن الروابط صغيرة.", "لأن القائمة على يمين الصفحة.", "لأن سكربتًا يزيل التركيز عن الرابط فور وصوله إليه."], 2,
+      "جرّب أداة «⌨️ تتبّع لوحة المفاتيح» وستظهر لك رسالة «ضاع التركيز!».", "before/template.html?ann=1#bad-note-8"],
+    ["الوضوح", "أي نص رابط هو الأوضح؟",
+      ["اضغط هنا", "اشترِ تذاكر حفل نغم المدينة", "اقرأ المزيد..."], 1,
+      "نص الرابط الجيد يخبرك إلى أين سيأخذك، حتى لو قرأته وحده.", "before/home.html?ann=1#bad-note-5"],
+    ["تخطيط الموقع والبنية", "كيف يعرف قارئ الشاشة أن «أخبار أضواء المدينة» عنوان؟",
+      ["لأنه داخل عنصر عنوان مثل <h1>.", "لأنه مكتوب بخط كبير.", "لأنه بلون مختلف."], 0,
+      "الخط الكبير يراه المبصر فقط. قارئ الشاشة يعتمد على عناصر العناوين h1 إلى h6 في الشيفرة.", "after/news.html?ann=1#bad-note-2"],
+    ["تخطيط الموقع والبنية", "ما الذي يجعل جدول الأسعار مفهومًا لقارئ الشاشة؟",
+      ["ألوان مختلفة للصفوف.", "خط عريض للأرقام.", "خلايا رؤوس <th> وعنوان للجدول <caption>."], 2,
+      "خلايا الرؤوس تخبر قارئ الشاشة أن الرقم 25 مثلًا هو سعر «الصالة الأمامية» في حفل معيّن.", "after/tickets.html?ann=1#bad-note-5"],
+    ["سهولة الاستخدام", "في الاستبيان المتاح، عند الضغط على كلمة «حديقة الشلال» يُختار الزر. لماذا؟",
+      ["لأن الزر كبير.", "لأن النص داخل <label> مرتبط بالزر.", "صدفة."], 1,
+      "العنصر label يربط النص بالحقل، فيصبح الضغط أسهل ويقرأ قارئ الشاشة اسم الخيار.", "after/survey.html?ann=1#bad-note-3"],
+    ["التكبير/التصغير", "رقم الهاتف في الموقع غير المتاح صورة. ماذا يحدث عند تكبير الخط؟",
+      ["لا يكبر مثل باقي النص، ولا يمكن نسخه.", "يكبر مثل باقي النص.", "يختفي تمامًا."], 0,
+      "جرّب أداة «🔠 كبّر الخط»: النص الحقيقي يكبر، أما صورة النص فتبقى كما هي.", "before/home.html?ann=1#bad-note-10"],
+    ["البديهية (سلوك متوقع)", "ماذا يحدث في الموقع غير المتاح عند اختيار صفحة من «القائمة السريعة» بأسهم لوحة المفاتيح؟",
+      ["لا يحدث شيء حتى تضغط زرًا.", "تظهر رسالة خطأ.", "تنتقل الصفحة فورًا قبل أن تكمل الاختيار."], 2,
+      "تغيير الصفحة دون طلب من المستخدم سلوك مفاجئ. في الموقع المتاح لا يحدث الانتقال إلا بزر «انتقال».", "before/template.html?ann=1#bad-note-3"],
+    ["الطباعة والمسافات البيضاء", "أي مما يلي يجعل النص أسهل للقراءة؟",
+      ["نص صغير مضبوط من الجهتين بأسطر متلاصقة.", "خط واضح، ومسافة كافية بين الأسطر، ومحاذاة إلى جهة واحدة.", "نص عريض ومسطّر كله."], 1,
+      "الضبط من الجهتين يصنع فراغات غير منتظمة بين الكلمات، والأسطر المتلاصقة تتعب العين.", "before/tickets.html?ann=1#bad-note-8"],
+    ["التباين واللون", "في وضع «⚫ بلا ألوان»، لماذا يصعب العثور على الرابط «طريقة عمل الإشارات الضوئية» في صفحة الأخبار غير المتاحة؟",
+      ["لأنه صورة.", "لأنه يتميز باللون فقط بلا خط تحته.", "لأنه في آخر الصفحة."], 1,
+      "من لديه عمى ألوان لا يرى فرق اللون. الخط تحت الرابط يجعله واضحًا للجميع.", "before/news.html?ann=1#bad-note-6"],
+    ["معايير W3C وصحة الشيفرة", "أي جهة تضع إرشادات تيسير الوصول إلى محتوى الويب (WCAG)؟",
+      ["شركة جوجل.", "شركة مايكروسوفت.", "اتحاد شبكة الويب العالمية (W3C)."], 2,
+      "تضع مبادرة تيسير الوصول إلى الويب (WAI) التابعة لاتحاد W3C إرشادات WCAG.", "index.html"]
+  ];
+
+  var form = document.getElementById("quiz");
+  var score = 0, answered = 0;
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+
+  function render() {
+    score = 0; answered = 0;
+    form.innerHTML = Q.map(function (q, i) {
+      return '<fieldset class="quiz-q" id="q' + i + '"><legend>' + (i + 1) + ". " + esc(q[1]) + "</legend>" +
+        '<p class="bad-chips"><span class="bad-chip"><span aria-hidden="true">📘 </span>' + q[0] + "</span></p>" +
+        q[2].map(function (o, j) {
+          return '<label><input type="radio" name="q' + i + '" value="' + j + '"> <span>' + esc(o) + "</span></label>";
+        }).join("") +
+        '<p><button type="button" class="bad-btn bad-btn--light" data-check="' + i + '">تحقّق من إجابتي</button></p>' +
+        '<p class="quiz-fb" id="fb' + i + '" role="status"></p>' +
+        '<p><a href="' + q[5] + '">شاهد المثال</a></p></fieldset>';
+    }).join("");
+    update();
+    document.getElementById("final").hidden = true;
+  }
+  function update() {
+    document.getElementById("score").textContent = "النتيجة: " + score + " من " + Q.length;
+    document.getElementById("bar").style.width = (answered / Q.length * 100) + "%";
+    if (answered === Q.length) {
+      var f = document.getElementById("final");
+      f.hidden = false;
+      f.textContent = score === Q.length ? "🏆 ممتاز! أجبت عن كل الأسئلة بشكل صحيح. أنت تميّز الموقع المتاح بسهولة."
+        : score >= 9 ? "🌟 رائع! راجع الأسئلة التي أخطأت فيها من روابط «شاهد المثال»."
+        : score >= 6 ? "👍 جيد. افتح الملاحظات في الموقع وجرّب الأدوات، ثم حاول مرة أخرى."
+        : "💪 لا بأس! افتح الموقع غير المتاح وجرّب أدوات «جرّب بنفسك»، ثم أعد الاختبار.";
+    }
+  }
+  // التحقق عند الضغط على الزر فقط (اختيار إجابة بالأسهم لا يقفل السؤال)
+  form.addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-check]");
+    if (!btn) return;
+    var i = +btn.getAttribute("data-check"), q = Q[i];
+    var fb = document.getElementById("fb" + i);
+    var chosen = form.querySelector('input[name="q' + i + '"]:checked');
+    if (!chosen) {
+      fb.className = "quiz-fb no";
+      fb.textContent = "اختر إجابة أولًا، ثم اضغط «تحقّق من إجابتي».";
+      return;
+    }
+    var ok = +chosen.value === q[3];
+    fb.className = "quiz-fb " + (ok ? "ok" : "no");
+    fb.textContent = (ok ? "✓ إجابة صحيحة! " : "✗ ليست صحيحة. الإجابة الصحيحة: «" + q[2][q[3]] + "». ") + q[4];
+    Array.prototype.forEach.call(form.querySelectorAll('input[name="q' + i + '"]'), function (x) { x.disabled = true; });
+    btn.disabled = true;
+    answered++;
+    if (ok) score++;
+    update();
+  });
+  document.getElementById("again").addEventListener("click", function () { render(); form.querySelector("input").focus(); });
+  render();
+})();
+</script>
+</body>
+</html>

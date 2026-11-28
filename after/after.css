@@ -1,0 +1,104 @@
+/* أضواء المدينة — النسخة المتاحة: التصميم نفسه، مبني بشكل صحيح */
+#site { font-family: Tahoma, "Segoe UI", Arial, sans-serif; font-size: 1em; line-height: 1.6; color: #1a1a1a; padding-bottom: 30px; }
+#site *, #site *::before, #site *::after { box-sizing: border-box; }
+#site .page { max-width: 780px; margin: 0 auto; background: #fff; border: 1px solid #b9b6ad; box-shadow: 0 2px 6px rgba(0, 0, 0, .2); }
+#site img { max-width: 100%; height: auto; vertical-align: middle; }
+#site a { color: #ba2710; text-decoration: underline; }
+#site a:hover { text-decoration-thickness: 2px; }
+#site :focus-visible { outline: 3px solid #1d4f91; outline-offset: 2px; }
+#site .vh { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* روابط التخطي: مخفية حتى تصلها لوحة المفاتيح */
+#site .skip { list-style: none; margin: 0; padding: 0; }
+#site .skip a { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+#site .skip a:focus { position: static; display: block; width: auto; height: auto; clip: auto; background: #fff27a; color: #1a1a1a; padding: .4em .8em; font-weight: bold; }
+
+/* الرأس */
+#site .hdr { display: flex; flex-wrap: wrap; align-items: center; gap: .5em; padding: 6px 10px; border-bottom: 1px solid #d0d0d0; }
+#site .hdr .logo { flex: 1 1 15em; min-width: 0; }
+#site .hdr .logo img { width: 100%; max-width: 440px; }
+#site .hdr .wx { width: 100px; }
+#site .qm { margin-inline-start: auto; display: flex; gap: .3em; align-items: center; font-size: .8em; }
+#site .qm select, #site .qm button { font: inherit; }
+#site .bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1em; background: #eef1f2; border-top: 1px solid #b7c3c9; border-bottom: 3px solid #b7c3c9; font-size: .8em; color: #222; padding: .25em .75em; }
+#site .bar p { margin: 0; }
+
+/* الأعمدة: تلتف تلقائيًا عند التكبير أو على الشاشات الصغيرة */
+#site .cols { display: flex; flex-wrap: wrap; align-items: stretch; }
+#site .nav { flex: 0 0 9.5em; background: #e2e2e2; padding-top: .9em; border-left: 1px solid #c9c9c9; }
+#site .main { flex: 1 1 20em; min-width: 0; padding: .8em 1em 1.4em; }
+#site .side { flex: 0 0 10em; padding: .8em .5em; border-right: 1px dashed #c0c0c0; }
+#site .foot { font-size: .7em; color: #555; text-align: left; padding: .3em .7em; border-top: 1px solid #ddd; }
+#site .foot p { margin: 0; }
+
+/* قائمة التنقل: نص حقيقي وأيقونات من CSS */
+#site .nav ul { list-style: none; margin: 0; padding: 0; }
+#site .nav a { display: block; padding: .3em 2.6em .3em .5em; border-bottom: 1px solid #cfcfcf; color: #1a1a1a; text-decoration: none; font-size: .85em; background-repeat: no-repeat; background-position: right .5em center; }
+#site .nav a:hover, #site .nav a:focus { background-color: #fff; text-decoration: underline; }
+#site .nav a[aria-current="page"] { background-color: #fff; font-weight: bold; border-right: 4px solid #ba2710; }
+#site .nav .i-home a { background-image: url(../img/icon-home.svg); }
+#site .nav .i-news a { background-image: url(../img/icon-news.svg); }
+#site .nav .i-tickets a { background-image: url(../img/icon-tickets.svg); }
+#site .nav .i-survey a { background-image: url(../img/icon-survey.svg); }
+
+/* العناوين */
+#site h1 { font-size: 1.25em; color: #41545d; margin: .1em 0 .5em; }
+#site .main h2 { font-size: 1.05em; color: #41545d; margin: 1em 0 .4em; }
+#site h3 { font-size: .95em; color: #41545d; margin: .8em 0 .3em; }
+#site p { margin: 0 0 .7em; }
+
+/* الصفحة الرئيسية */
+#site .news-teasers { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5em, 1fr)); gap: .4em; }
+#site .news { background: #eee; padding: .4em; font-size: .8em; }
+#site .main .news h2 { font-size: 1.05em; margin: 0 0 .3em; }
+#site .news h2 a { display: block; color: #000; text-decoration: none; padding-right: 22px; background: url(../img/c-icon.svg) no-repeat right .2em; }
+#site .news h2 a:hover, #site .news h2 a:focus { color: #ba2710; text-decoration: underline; }
+#site .news p { margin: .25em 0; }
+#site .elsewhere { list-style: none; margin: 0 0 .7em; padding: 0; }
+#site .elsewhere li { padding-right: 18px; background: url(../img/bullet.svg) no-repeat right .45em; }
+#site .phone { font-size: 1.1em; direction: ltr; unicode-bidi: isolate; white-space: nowrap; }
+#site .box { margin-bottom: 1em; font-size: .78em; }
+#site .side .box h2 { background: #c0c0c0; color: #000; font-size: 1em; padding: .2em .4em; margin: 0 0 .3em; }
+#site .box p { margin: .3em 0; }
+
+/* الأخبار */
+#site .news-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(14em, 1fr)); gap: 2em; }
+#site #content p { line-height: 1.8; margin-bottom: .8em; }
+#site .comments { background: #f2f2f2; border: 1px solid #ccc; padding: .5em .8em; margin: 0 0 1em; font-size: .9em; }
+#site .comments h3 { margin-top: 0; }
+#site .comments img { float: right; margin-left: .6em; }
+#site .comments::after { content: ""; display: block; clear: both; }
+#site figure { margin: 0 0 1em; }
+#site figcaption { font-size: .85em; color: #444; }
+#site .photo { background: #eee; padding: .5em; }
+
+/* التذاكر */
+#site .intro { display: flex; flex-wrap: wrap; gap: 1em; align-items: flex-start; }
+#site .intro > div { flex: 1 1 14em; }
+#site table { border-collapse: collapse; }
+#site caption { text-align: right; font-weight: bold; color: #41545d; padding-bottom: .2em; }
+#site .dates th, #site .dates td { border: 1px solid #999; padding: .2em .6em; text-align: center; font-size: .85em; }
+#site .phonebar { background: #e6e6e6; border-top: 1px solid #bbb; border-bottom: 1px solid #bbb; padding: .3em .6em; text-align: center; }
+#site .prices { width: 100%; font-size: .85em; }
+#site .prices th, #site .prices td { padding: .25em .5em; border-bottom: 1px solid #ddd; text-align: center; }
+#site .prices thead th { background: #e0e0e0; color: #000; }
+#site .prices tbody th[scope="row"] { text-align: right; font-weight: normal; }
+#site .prices th.group { background: #c0c0c0; color: #000; text-align: right; }
+#site .terms { padding-right: 1.5em; line-height: 1.7; }
+
+/* الاستبيان */
+#site fieldset { background: #e9e9e9; border: 1px solid #b9b9b9; padding: .5em .9em .7em; margin: 0 0 .8em; }
+#site legend { font-weight: bold; padding: 0 .3em; background: #fff; border: 1px solid #b9b9b9; }
+#site .choices { list-style: none; margin: .3em 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(10em, 1fr)); gap: .2em .8em; }
+#site .choices label, #site .inline label { cursor: pointer; }
+#site .field { margin: .4em 0; }
+#site .field label { display: block; font-weight: bold; }
+#site input[type="text"], #site input[type="email"], #site select { font: inherit; font-size: .9em; padding: .2em .3em; max-width: 100%; }
+#site input[type="radio"] { width: 1.1em; height: 1.1em; margin: 0 0 0 .3em; vertical-align: middle; }
+#site button { font: inherit; cursor: pointer; }
+#site .status { font-weight: bold; color: #1b5e20; }
+#site .results th, #site .results td { border: 1px solid #ccc; padding: .2em .6em; text-align: center; font-size: .85em; }
+#site .results thead th { background: #e0e0e0; }
+
+/* أداة «كبّر الخط»: النص يكبر لأن الأحجام نسبية (em) */
+#site.bad-bigtext { font-size: 200%; }

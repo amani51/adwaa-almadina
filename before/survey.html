@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>مرحبًا بكم في أضواء المدينة!</title>
+<link rel="stylesheet" href="before.css">
+<link rel="stylesheet" href="../assets/demo.css">
+</head>
+<body data-page="survey" data-version="before">
+<div id="site">
+<table class="page" width="780" align="center" cellpadding="0" cellspacing="0">
+<tr>
+<td colspan="3" class="hdr">
+<table width="100%" cellpadding="0" cellspacing="0"><tr>
+<td><a href="home.html"><img src="../img/logo.svg" width="440" height="80" border="0" alt="دائرة حمراء فيها هلال أبيض يرمز إلى القمر والشمس معًا، يليها شريط أسود كُتب عليه بخط أبيض عريض «أضواء المدينة» وهو اسم هذه البوابة الإلكترونية، ثم شعار البوابة «بوابتك إلى المدينة» بخط يدوي مائل بلون أخضر فيروزي تحت الشريط."></a></td>
+<td><img src="../img/weather.svg" width="100" height="70" alt=""></td>
+<td class="qm" align="left"><form name="quick" action="home.html"><select name="go" onchange="location.href=this.options[this.selectedIndex].value;">
+<option value="">قائمة سريعة ←</option>
+<option value="home.html">الرئيسية</option>
+<option value="news.html">أخبار المدينة</option>
+<option value="tickets.html">عروض التذاكر</option>
+<option value="survey.html">استبيان الأسبوع</option>
+</select></form></td>
+</tr></table>
+</td>
+</tr>
+<tr>
+<td colspan="3" class="bar">
+<table width="100%" cellpadding="0" cellspacing="0"><tr>
+<td><b>حركة المرور:</b> أعمال إنشاءات في الشارع الرئيسي</td>
+<td align="left"><b>اليوم:</b> <script>document.write(new Date().toLocaleDateString("ar-JO-u-nu-latn", {weekday: "long", day: "numeric", month: "long", year: "numeric"}));</script>، مشمس، 23°م</td>
+</tr></table>
+</td>
+</tr>
+<tr>
+<td class="nav">
+<a href="javascript:location.href='home.html';" onfocus="this.blur()"><img src="../img/nav-home.svg" width="130" height="30" border="0"></a>
+<a href="javascript:location.href='news.html';" onfocus="this.blur()"><img src="../img/nav-news.svg" width="130" height="30" border="0"></a>
+<a href="javascript:location.href='tickets.html';" onfocus="this.blur()"><img src="../img/nav-tickets.svg" width="130" height="30" border="0"></a>
+<a href="javascript:location.href='survey.html';" onfocus="this.blur()"><img src="../img/nav-survey.svg" width="130" height="30" border="0"></a>
+</td>
+<td class="main" colspan="2">
+<p class="headline">استبيان أضواء المدينة</p>
+<p class="sub">استبيان هذا الأسبوع: حدائق أكثر في المدينة — نعمة أم نقمة؟</p>
+<form name="survey" action="survey.html" method="post" onsubmit="alert('شكرًا لمشاركتك!'); return false;" data-ann="1">
+<div class="qbox" data-ann="2">
+<p class="q">ما حديقتك المفضلة في المدينة؟</p>
+<table width="100%" cellpadding="2" cellspacing="0">
+<tr><td><input type="radio" name="park" value="0" data-ann="3"> لا شيء</td><td><input type="radio" name="park" value="3"> حديقة الشلال</td></tr>
+<tr><td><input type="radio" name="park" value="1"> حديقة الوسط</td><td><input type="radio" name="park" value="4"> حديقة الحيوان القديمة</td></tr>
+<tr><td><input type="radio" name="park" value="2"> الحديقة الكبرى</td><td><input type="radio" name="park" value="5"> غير ذلك</td></tr>
+</table>
+</div>
+<div class="qbox">
+<p class="q" data-ann="5">أي مدينة تراها الأكثر خضرة؟</p>
+<select name="city" data-ann="4">
+<option>اختر مدينة ←</option>
+<option>الأردن - إربد</option>
+<option>الأردن - العقبة</option>
+<option>الأردن - عجلون</option>
+<option>الأردن - عمّان</option>
+<option>الأردن - مأدبا</option>
+<option>الإمارات - أبوظبي</option>
+<option>الإمارات - العين</option>
+<option>الإمارات - دبي</option>
+<option>تونس - تونس</option>
+<option>تونس - سوسة</option>
+<option>تونس - صفاقس</option>
+<option>السعودية - أبها</option>
+<option>السعودية - الرياض</option>
+<option>السعودية - الطائف</option>
+<option>السعودية - جدة</option>
+<option>سوريا - اللاذقية</option>
+<option>سوريا - حلب</option>
+<option>سوريا - دمشق</option>
+<option>عُمان - صلالة</option>
+<option>عُمان - مسقط</option>
+<option>فلسطين - أريحا</option>
+<option>فلسطين - القدس</option>
+<option>فلسطين - غزة</option>
+<option>فلسطين - نابلس</option>
+<option>قطر - الدوحة</option>
+<option>لبنان - بيروت</option>
+<option>لبنان - زحلة</option>
+<option>لبنان - صيدا</option>
+<option>مصر - أسوان</option>
+<option>مصر - الإسكندرية</option>
+<option>مصر - القاهرة</option>
+<option>المغرب - إفران</option>
+<option>المغرب - الرباط</option>
+<option>المغرب - مراكش</option>
+</select>
+</div>
+<div class="qbox" data-ann="6">
+<p class="q">هل تريد استلام النشرة البريدية المجانية؟</p>
+<table cellpadding="2" cellspacing="0">
+<tr><td>الاسم: <input type="radio" name="t" value="mr"> السيد <input type="radio" name="t" value="mrs"> السيدة</td><td><input type="text" name="name" size="26"></td></tr>
+<tr><td><input type="text" name="email" size="22"></td><td><input type="text" name="email2" size="22"></td></tr>
+<tr><td>البريد الإلكتروني</td><td>أعد كتابة البريد الإلكتروني</td></tr>
+</table>
+</div>
+<input type="submit" value="أرسل">
+</form>
+<p class="headline">نتائج استبيان الأسبوع الماضي</p>
+<p><b>ما الطبق الشعبي الذي تحبه أكثر، وما الذي تحبه أقل؟</b></p>
+<table class="results" cellspacing="0" data-ann="7">
+<tr><td></td><td><b>فلافل</b></td><td><b>حمص</b></td><td><b>منسف</b></td><td><b>مقلوبة</b></td><td><b>كنافة</b></td></tr>
+<tr><td><b>أحبه</b></td><td>12</td><td>4</td><td>10</td><td>4</td><td>21</td></tr>
+<tr><td><b>لا أحبه</b></td><td>5</td><td>6</td><td>2</td><td>14</td><td>1</td></tr>
+</table>
+</td>
+</tr>
+<tr><td colspan="3" class="foot">© 2026 أضواء المدينة — موقع خيالي لأغراض تعليمية</td></tr>
+</table>
+</div>
+<script src="../assets/wcag.js"></script>
+<script src="../assets/annotations.js"></script>
+<script src="../assets/demo.js"></script>
+</body>
+</html>

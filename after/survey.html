@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>استبيان الأسبوع — أضواء المدينة</title>
+<link rel="stylesheet" href="after.css">
+<link rel="stylesheet" href="../assets/demo.css">
+</head>
+<body data-page="survey" data-version="after">
+<div id="site">
+<div class="page">
+<ul class="skip">
+<li><a href="#content">تخطَّ إلى المحتوى</a></li>
+<li><a href="#nav">تخطَّ إلى قائمة التنقل</a></li>
+</ul>
+<header class="hdr">
+<a class="logo" href="home.html"><img src="../img/logo.svg" width="440" height="80" alt="أضواء المدينة: بوابتك إلى المدينة"></a>
+<img class="wx" src="../img/weather.svg" width="100" height="70" alt="">
+<form class="qm" id="qm" action="home.html">
+<label for="qm-go" class="vh">القائمة السريعة</label>
+<select id="qm-go" name="go">
+<option value="">قائمة سريعة</option>
+<option value="home.html">الرئيسية</option>
+<option value="news.html">أخبار المدينة</option>
+<option value="tickets.html">عروض التذاكر</option>
+<option value="survey.html">استبيان الأسبوع</option>
+</select>
+<button type="submit">انتقال</button>
+</form>
+</header>
+<div class="bar">
+<p><strong>حركة المرور:</strong> أعمال إنشاءات في الشارع الرئيسي</p>
+<p><strong>اليوم:</strong> <span id="today">السبت 28 تشرين الثاني 2026</span>، مشمس مع بعض الغيوم، 23°م</p>
+</div>
+<div class="cols">
+<nav id="nav" class="nav" aria-label="القائمة الرئيسية" tabindex="-1">
+<ul>
+<li class="i-home"><a href="home.html">الرئيسية</a></li>
+<li class="i-news"><a href="news.html">الأخبار</a></li>
+<li class="i-tickets"><a href="tickets.html">التذاكر</a></li>
+<li class="i-survey"><a href="survey.html" aria-current="page">الاستبيان</a></li>
+</ul>
+</nav>
+<main id="content" class="main" tabindex="-1">
+<h1>استبيان أضواء المدينة</h1>
+<h2>استبيان هذا الأسبوع: حدائق أكثر في المدينة — نعمة أم نقمة؟</h2>
+<form id="survey" action="survey.html" method="post">
+<p data-ann="1">كل الحقول مطلوبة ما لم يُذكر غير ذلك.</p>
+<fieldset data-ann="2">
+<legend>ما حديقتك المفضلة في المدينة؟</legend>
+<ul class="choices">
+<li><input type="radio" name="park" id="park0" value="0" required data-ann="3"> <label for="park0">لا شيء</label></li>
+<li><input type="radio" name="park" id="park1" value="1"> <label for="park1">حديقة الوسط</label></li>
+<li><input type="radio" name="park" id="park2" value="2"> <label for="park2">الحديقة الكبرى</label></li>
+<li><input type="radio" name="park" id="park3" value="3"> <label for="park3">حديقة الشلال</label></li>
+<li><input type="radio" name="park" id="park4" value="4"> <label for="park4">حديقة الحيوان القديمة</label></li>
+<li><input type="radio" name="park" id="park5" value="5"> <label for="park5">غير ذلك</label></li>
+</ul>
+</fieldset>
+<fieldset>
+<legend>المدينة الأكثر خضرة</legend>
+<div class="field"><label for="city" data-ann="4">أي مدينة تراها الأكثر خضرة؟</label>
+<select id="city" name="city" required data-ann="5">
+<option value="">اختر مدينة</option>
+<optgroup label="الأردن">
+<option>إربد</option>
+<option>العقبة</option>
+<option>عجلون</option>
+<option>عمّان</option>
+<option>مأدبا</option>
+</optgroup>
+<optgroup label="الإمارات">
+<option>أبوظبي</option>
+<option>العين</option>
+<option>دبي</option>
+</optgroup>
+<optgroup label="تونس">
+<option>تونس</option>
+<option>سوسة</option>
+<option>صفاقس</option>
+</optgroup>
+<optgroup label="السعودية">
+<option>أبها</option>
+<option>الرياض</option>
+<option>الطائف</option>
+<option>جدة</option>
+</optgroup>
+<optgroup label="سوريا">
+<option>اللاذقية</option>
+<option>حلب</option>
+<option>دمشق</option>
+</optgroup>
+<optgroup label="عُمان">
+<option>صلالة</option>
+<option>مسقط</option>
+</optgroup>
+<optgroup label="فلسطين">
+<option>أريحا</option>
+<option>القدس</option>
+<option>غزة</option>
+<option>نابلس</option>
+</optgroup>
+<optgroup label="قطر">
+<option>الدوحة</option>
+</optgroup>
+<optgroup label="لبنان">
+<option>بيروت</option>
+<option>زحلة</option>
+<option>صيدا</option>
+</optgroup>
+<optgroup label="مصر">
+<option>أسوان</option>
+<option>الإسكندرية</option>
+<option>القاهرة</option>
+</optgroup>
+<optgroup label="المغرب">
+<option>إفران</option>
+<option>الرباط</option>
+<option>مراكش</option>
+</optgroup>
+</select></div>
+</fieldset>
+<fieldset data-ann="6">
+<legend>النشرة البريدية المجانية (اختياري)</legend>
+<p>هل تريد استلام النشرة البريدية المجانية؟ اكتب بياناتك إن أردت ذلك.</p>
+<fieldset class="inline">
+<legend>اللقب</legend>
+<input type="radio" name="t" id="t-mr" value="mr"> <label for="t-mr">السيد</label>
+<input type="radio" name="t" id="t-mrs" value="mrs"> <label for="t-mrs">السيدة</label>
+</fieldset>
+<div class="field"><label for="n">الاسم</label><input type="text" id="n" name="name" autocomplete="name" size="26"></div>
+<div class="field"><label for="e">البريد الإلكتروني</label><input type="email" id="e" name="email" autocomplete="email" dir="ltr" size="26"></div>
+<div class="field"><label for="e2">أعد كتابة البريد الإلكتروني</label><input type="email" id="e2" name="email2" autocomplete="email" dir="ltr" size="26"></div>
+</fieldset>
+<p><button type="submit">أرسل</button></p>
+<p class="status" id="thanks" role="status"></p>
+</form>
+<h2>نتائج استبيان الأسبوع الماضي</h2>
+<table class="results" data-ann="7">
+<caption>ما الطبق الشعبي الذي تحبه أكثر، وما الذي تحبه أقل؟ (عدد الأصوات)</caption>
+<thead><tr><td></td><th scope="col">فلافل</th><th scope="col">حمص</th><th scope="col">منسف</th><th scope="col">مقلوبة</th><th scope="col">كنافة</th></tr></thead>
+<tbody>
+<tr><th scope="row">أحبه</th><td>12</td><td>4</td><td>10</td><td>4</td><td>21</td></tr>
+<tr><th scope="row">لا أحبه</th><td>5</td><td>6</td><td>2</td><td>14</td><td>1</td></tr>
+</tbody>
+</table>
+</main>
+</div>
+<footer class="foot"><p>© 2026 أضواء المدينة — موقع خيالي لأغراض تعليمية</p></footer>
+</div>
+</div>
+<script src="after.js"></script>
+<script src="../assets/wcag.js"></script>
+<script src="../assets/annotations.js"></script>
+<script src="../assets/demo.js"></script>
+</body>
+</html>

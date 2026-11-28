@@ -1,0 +1,66 @@
+/*
+ * أضواء المدينة — النسخة غير المتاحة.
+ * فيها أخطاء مقصودة لأغراض تعليمية. لا تستخدم هذه الأنماط في موقع حقيقي!
+ */
+
+/* خطأ: الاتجاه محدد في CSS فقط، ولا توجد lang أو dir في HTML */
+#site { direction: rtl; font: 13px/1.25 "Times New Roman", Times, serif; color: #222; padding-bottom: 30px; }
+#site .page { background: #fff; border: 1px solid #b9b6ad; box-shadow: 0 2px 6px rgba(0, 0, 0, .2); }
+#site a { color: #3d6fa5; text-decoration: none; }
+#site img { vertical-align: middle; }
+
+/* الرأس */
+#site .hdr { padding: 6px 10px; border-bottom: 1px solid #d0d0d0; }
+#site .qm select { font-size: 11px; }
+#site .bar { background: #eef1f2; border-top: 1px solid #b7c3c9; border-bottom: 3px solid #b7c3c9; font: 12px Tahoma, Arial, sans-serif; color: #333; }
+#site .bar td { padding: 4px 10px; }
+
+/* الأعمدة */
+#site .nav { width: 150px; background: #e2e2e2; vertical-align: top; padding-top: 14px; border-left: 1px solid #c9c9c9; }
+#site .nav a { display: block; border-bottom: 1px solid #cfcfcf; padding: 3px 8px; }
+#site .main { vertical-align: top; padding: 12px 14px 20px; position: relative; }
+#site .side { width: 160px; vertical-align: top; padding: 12px 8px; border-right: 1px dashed #c0c0c0; }
+#site .foot { font: 10px Tahoma, Arial, sans-serif; color: #777; text-align: left; padding: 4px 10px; border-top: 1px solid #ddd; }
+
+/* عناوين مزيفة: فقرات منسقة لتبدو عناوين */
+#site .headline { font: bold 20px Tahoma, Arial, sans-serif; color: #41545d; margin: 2px 0 8px; }
+#site .headline2 { font: bold 17px Tahoma, Arial, sans-serif; color: #41545d; margin: 6px 0 4px; }
+
+/* الصفحة الرئيسية */
+#site .teasers td { vertical-align: top; background: #eeeeee; padding: 4px; width: 33%; font-size: 12px; }
+#site .teasers .th a { color: #111; font-weight: bold; font-size: 13px; }
+#site .bg-books { width: 140px; height: 100px; background: url(../img/books.svg) no-repeat; }
+#site .tbox { margin-bottom: 14px; font-size: 12px; }
+#site .tbox p { margin: 4px 0; }
+#site .ttl { background: #a9b8bf; color: #41545d; font: bold 12px Tahoma, Arial, sans-serif; padding: 3px 5px; }
+#site .tbox a { color: #5f7f96; }
+
+/* الأخبار */
+#site .cols2 td { vertical-align: top; }
+#site .txt { font: 13px/14px "Times New Roman", Times, serif; text-align: justify; margin: 0 0 8px; }
+#site .inlink { color: #4d6676; }
+#site .c2wrap { display: flex; flex-direction: column; }
+#site .c2wrap .s2 { order: 1; }
+#site .c2wrap .comments { order: 2; }
+#site .c2wrap .s3 { order: 3; }
+#site .comments { background: #f2f2f2; border: 1px solid #ccc; padding: 6px; margin: 4px 0 10px; font-size: 12px; }
+#site .comments .ttl { margin: -6px -6px 6px; }
+#site .chartttl { background: #a9b8bf; color: #41545d; font: bold 12px Tahoma, Arial, sans-serif; padding: 3px 5px; margin: 8px 0 4px; }
+#site .photo { background: #eee; padding: 6px; margin-top: 10px; font-size: 12px; }
+
+/* التذاكر */
+#site .dates { border: 1px solid #999; font-size: 12px; }
+#site .dates td { border: 1px solid #ccc; padding: 2px 6px; text-align: center; }
+#site .phonebar { background: #e6e6e6; border-top: 1px solid #bbb; border-bottom: 1px solid #bbb; padding: 4px 8px; font-size: 12px; text-align: center; }
+#site .prices { border-collapse: collapse; font-size: 12px; }
+#site .prices td { padding: 2px 6px; border-bottom: 1px solid #e0e0e0; text-align: center; }
+#site .prices td:first-child { text-align: right; }
+#site .prices .ph td { background: #a9b8bf; color: #41545d; font-weight: bold; }
+#site .terms { font: bold 12px/13px "Times New Roman", Times, serif; text-decoration: underline; text-align: justify; padding: 8px; border: 1px solid #ddd; }
+
+/* الاستبيان */
+#site .sub { font: bold 14px Tahoma, Arial, sans-serif; color: #41545d; margin: 0 0 8px; }
+#site .qbox { background: #e9e9e9; border: 1px solid #b9b9b9; padding: 6px 10px; margin: 8px 0; }
+#site .q { font-weight: bold; margin: 4px 0 6px; }
+#site .results { border-collapse: collapse; font-size: 12px; }
+#site .results td { border: 1px solid #ccc; padding: 3px 8px; text-align: center; }

@@ -1,0 +1,188 @@
+/* ===== إطار العرض (مستقل عن الموقع التجريبي) ===== */
+body { margin: 0; background: #dcdad3; }
+.vh { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+.bad-frame { font-family: Tahoma, "Segoe UI", Arial, sans-serif; color: #1a1a1a; direction: rtl; text-align: right; line-height: 1.5; }
+.bad-frame *, .bad-frame *::before, .bad-frame *::after { box-sizing: border-box; }
+.bad-frame a { color: #0b4f8a; }
+.bad-frame a:focus-visible, .bad-frame button:focus-visible, .bad-frame [tabindex]:focus-visible, .bad-frame pre:focus-visible {
+  outline: 3px solid #ffbf47 !important; outline-offset: 2px; box-shadow: 0 0 0 5px #1a1a1a;
+}
+
+/* روابط التخطي */
+.bad-skip a { position: absolute; top: -200px; inset-inline-start: 1rem; z-index: 2000; background: #ffbf47; color: #1a1a1a !important; padding: .5rem 1rem; font-weight: 700; }
+.bad-skip a:focus { top: 0; }
+
+/* الرأس */
+.bad-top { background: #fff; position: relative; z-index: 60; }
+.bad-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .6rem 1.5rem; padding: .6rem 1.2rem .5rem; }
+.bad-where { margin: 0; font-weight: 700; font-size: .95rem; }
+.bad-title { margin: 0; font-weight: 700; font-size: 1.7rem; line-height: 1.2; }
+.bad-subtitle { margin: .15rem 0 0; font-size: .85rem; color: #333; }
+
+/* أدوات التجربة */
+.bad-tools { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; background: #fffbea; border: 2px solid #e2b53e; border-radius: .5rem; padding: .4rem .6rem; max-width: 46rem; }
+.bad-tools__label { margin: 0 0 0 .25rem; font-weight: 700; }
+.bad-tools button, .bad-sr button {
+  font: inherit; font-size: .88rem; cursor: pointer; border: 1px solid #8a8a8a; border-radius: 1rem;
+  background: #fff; color: #1a1a1a; padding: .2rem .7rem;
+}
+.bad-tools button:hover, .bad-sr button:hover { background: #f0f0f0; }
+.bad-tools button[aria-pressed="true"], .bad-sr button[aria-pressed="true"] { background: #14213d; color: #fff; border-color: #14213d; }
+.bad-tools button[aria-pressed="true"]::after { content: " ✓"; }
+
+/* التبويبات */
+.bad-tabs { padding: 0 1.2rem; border-bottom: 9px solid #707070; }
+.bad-top--before .bad-tabs { border-bottom-color: #b5121b; }
+.bad-top--after .bad-tabs { border-bottom-color: #3f7f0f; }
+.bad-tabs > ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 2px; }
+.bad-tabs > ul > li { position: relative; }
+.bad-tabs > ul > li > a, .bad-tab-cur {
+  display: block; padding: .35rem .95rem; border: 1px solid #a9a9a9; border-bottom: 0; border-radius: .35rem .35rem 0 0;
+  background: #ececec; color: #1a1a1a !important; text-decoration: none; font-weight: 700; font-size: .95rem;
+}
+.bad-tabs > ul > li > a:hover { background: #fff; text-decoration: underline; }
+.bad-tabs > ul > li > a[aria-current="page"], .bad-tab-cur { background: #fff; box-shadow: 0 -3px 0 #1a1a1a inset; }
+.bad-tab-quiz > a { background: #fff3c4 !important; }
+
+/* القائمة الفرعية تحت التبويب الحالي */
+.bad-sub { position: absolute; top: calc(100% + 9px); inset-inline-start: -1px; display: flex; align-items: stretch; z-index: 70; white-space: nowrap; box-shadow: 0 3px 6px rgba(0, 0, 0, .25); }
+.bad-sub ul { list-style: none; margin: 0; padding: 0; }
+.bad-sub__row { display: flex; align-items: center; gap: .6rem; padding: .15rem .6rem; color: #fff; font-size: .88rem; }
+.bad-sub__row strong { min-width: 6.5rem; }
+.bad-sub__row--before { background: #b5121b; }
+.bad-sub__row--after { background: #3f7f0f; }
+.bad-sub__row a { color: #fff !important; }
+.bad-sub__row a.is-current { font-weight: 700; text-decoration: none; }
+.bad-sub__page, .bad-sub__report { min-width: 6.5rem; }
+.bad-sub__ann { display: flex; align-items: center; padding: .2rem .8rem; background: #fff27a; border: 1px solid #c9b200; color: #1a1a1a !important; font-weight: 700; font-size: .88rem; }
+body.bad-has-sub #site, body.bad-has-sub .bad-content { margin-top: 74px; }
+
+/* العلامات المرقمة والخطوط المنقطة */
+.bad-layer { position: absolute; top: 0; left: 0; width: 0; height: 0; z-index: 40; }
+.bad-marker {
+  position: absolute; display: block; min-width: 2.1rem; height: 1.45rem; padding: 0 .25rem; text-align: center;
+  font: 700 .8rem/1.3rem Consolas, "Courier New", monospace; color: #1d4f91 !important; background: #fff;
+  border: 1px solid #1d4f91; border-radius: 2px; text-decoration: none; direction: ltr;
+}
+.bad-marker:hover, .bad-marker:focus { background: #1d4f91; color: #fff !important; }
+.bad-line { position: absolute; height: 0; border-top: 1px dotted #1d4f91; pointer-events: none; }
+
+/* قسم الملاحظات */
+.bad-notes { padding: 1.5rem 1rem 3rem; }
+.bad-notes > h2 { text-align: center; font-size: 1.7rem; margin: .5rem 0 .25rem; }
+.bad-notes__intro { text-align: center; max-width: 46rem; margin: 0 auto 1.25rem; }
+.bad-note { background: #fff; border: 2px solid #7ea6d8; max-width: 48rem; margin: 0 auto 1rem; padding: .9rem 1.2rem; }
+.bad-note--after { border-color: #7fb46a; }
+.bad-note:target, .bad-note:focus { outline: 4px solid #ffbf47; }
+.bad-note h3 { margin: 0 0 .4rem; font-size: 1.15rem; }
+.bad-note p { margin: .3rem 0 .55rem; }
+.bad-chips { display: flex; flex-wrap: wrap; gap: .3rem; }
+.bad-chip { background: #e6f0ff; border: 1px solid #9bb7e0; border-radius: 1rem; padding: 0 .6rem; font-size: .88rem; }
+.bad-who { display: flex; flex-wrap: wrap; gap: .3rem .5rem; align-items: center; }
+.bad-user { background: #f3f3f3; border-radius: 1rem; padding: 0 .55rem; font-size: .88rem; }
+.bad-fixline { background: #e8f5e9; border-inline-start: 5px solid #2e7d32; padding: .35rem .65rem; }
+.bad-tpl { font-style: normal; background: #fff8e1; padding: .3rem .6rem; }
+.bad-label { font-weight: 700; margin-bottom: .15rem !important; }
+.bad-code { background: #f6f6f6; border: 1px solid #ddd; padding: .55rem .75rem; margin: 0 0 .6rem; font: .82rem/1.5 Consolas, "Courier New", monospace; text-align: left; white-space: pre-wrap; word-break: break-word; }
+.bad-refs { margin: 0 0 .5rem; padding-inline-start: 1.2rem; font-size: .92rem; }
+.bad-refs li { margin-bottom: .3rem; }
+.bad-sc { display: block; }
+.bad-sc a { color: #a11212; font-weight: 700; }
+.bad-refs a { display: inline-block; min-height: 24px; padding: 2px 0; }
+.bad-tech { display: block; margin-inline-start: 1rem; }
+.bad-lvl { color: #555; }
+.bad-back { margin-bottom: 0 !important; font-size: .92rem; }
+
+/* أداة النص البديل */
+body.bad-alt-on #site img, body.bad-alt-on #site [data-bg-image] { opacity: .3; }
+.bad-altlayer { position: absolute; top: 0; left: 0; width: 0; height: 0; z-index: 45; }
+.bad-alt { position: absolute; font: 700 12px/1.35 Tahoma, Arial, sans-serif; padding: 2px 6px; border-radius: 4px; color: #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, .4); direction: rtl; text-align: right; white-space: normal; min-width: 7rem; pointer-events: none; }
+.bad-alt--ok { background: #1b5e20; }
+.bad-alt--empty { background: #5f5f5f; }
+.bad-alt--bad { background: #b71c1c; }
+
+/* أداة بلا ألوان وأداة تكبير الخط */
+#site.bad-gray { filter: grayscale(1); }
+
+/* لوحة قارئ الشاشة */
+.bad-sr { position: fixed; top: 0; left: 0; z-index: 1000; width: 23rem; max-width: 92vw; height: 100vh; overflow: auto; background: #fff; border-right: 5px solid #1d4f91; box-shadow: 4px 0 14px rgba(0, 0, 0, .3); padding: .75rem 1rem 2rem; }
+.bad-sr[hidden] { display: none; }
+.bad-sr__head { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+.bad-sr__head h2 { font-size: 1.15rem; margin: 0; }
+.bad-sr__hint { font-size: .88rem; color: #333; margin: .4rem 0; }
+.bad-sr__counts { margin: .3rem 0 .5rem; }
+.bad-sr__filters, .bad-sr__play { display: flex; flex-wrap: wrap; gap: .3rem; align-items: center; margin-bottom: .5rem; }
+.bad-sr__msg { font-size: .85rem; color: #a11212; }
+.bad-sr__list { margin: 0; padding: 0 1.4rem 0 0; font-size: .92rem; }
+.bad-sr__list li { padding: .25rem .4rem; border-bottom: 1px solid #eee; }
+.bad-sr__list li.is-warn { color: #a11212; background: #fff1f1; font-weight: 700; }
+.bad-sr__list li.is-speaking { outline: 3px solid #ffbf47; background: #fffbe0; }
+body.bad-sr-on { margin-left: min(23rem, 92vw); }
+
+/* أداة تتبّع لوحة المفاتيح */
+.bad-focus { position: fixed; bottom: .75rem; left: .75rem; z-index: 1001; max-width: 26rem; background: #14213d; color: #fff; padding: .55rem .9rem; border-radius: .5rem; box-shadow: 0 2px 10px rgba(0, 0, 0, .4); }
+.bad-focus p { margin: .1rem 0; }
+.bad-focus.is-lost { background: #b71c1c; }
+.bad-focus__now { font-weight: 700; }
+
+/* ===== صفحات المحتوى: النظرة العامة، والتقرير، والاختبار ===== */
+.bad-content { background: #fff; border: 1px solid #c4c1b8; box-shadow: 0 2px 6px rgba(0, 0, 0, .15); width: min(58rem, 96vw); margin: 1.5rem auto 2rem; padding: 1.2rem 1.8rem 2rem; font-size: 1rem; line-height: 1.75; }
+.bad-content h1 { font-size: 1.6rem; margin: .3rem 0 .6rem; }
+.bad-content h2 { font-size: 1.35rem; margin: 1.6rem 0 .4rem; padding-bottom: .2rem; border-bottom: 2px solid #e4e0d4; }
+.bad-content h3 { font-size: 1.1rem; margin: 1rem 0 .3rem; }
+.bad-content p, .bad-content li { max-width: 72ch; }
+.bad-content ul ul { margin-top: .2rem; }
+.bad-note-box { background: #fff8e1; border: 1px solid #e2b53e; padding: .6rem .9rem; border-radius: .4rem; }
+.bad-cards { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: .75rem; }
+.bad-cards li { border: 1px solid #ddd; border-radius: .5rem; padding: .6rem .8rem; background: #fafafa; }
+.bad-cards strong { display: block; }
+.bad-btn { display: inline-block; font: inherit; font-weight: 700; padding: .4rem 1rem; border-radius: .4rem; text-decoration: none; border: 2px solid #14213d; background: #14213d; color: #fff !important; cursor: pointer; }
+.bad-btn--light { background: #fff; color: #14213d !important; }
+
+/* جداول التقرير */
+.bad-report-actions { display: flex; gap: .4rem; justify-content: flex-end; margin: .3rem 0; }
+.bad-report-actions button { font: inherit; font-size: .88rem; cursor: pointer; background: #f1f1f1; border: 1px solid #8a8a8a; padding: .15rem .7rem; }
+.bad-rt { width: 100%; border-collapse: collapse; font-size: .92rem; margin-bottom: .5rem; }
+.bad-rt caption { font-size: .85rem; color: #333; padding-bottom: .3rem; }
+.bad-rt th, .bad-rt td { border-bottom: 1px solid #ddd; padding: .4rem .5rem; text-align: right; vertical-align: top; }
+.bad-rt thead th { background: #2f2f2f; color: #fff; }
+.bad-rt tr.g { background: #f3f3f3; }
+.bad-rt tr.g th { white-space: nowrap; }
+.bad-rt tr.c td:first-child, .bad-rt tr.c th { padding-inline-start: 1.6rem; }
+.bad-rt button.tg { font: inherit; font-weight: 700; background: none; border: 0; padding: 0; cursor: pointer; color: #0b4f8a; text-decoration: underline; text-align: right; }
+.bad-rt button.tg::before { content: "◀ "; display: inline-block; transition: transform .15s; }
+.bad-rt button.tg[aria-expanded="true"]::before { transform: rotate(-90deg); }
+.bad-rt .ev { font-size: .88rem; margin: .3rem 0 0; padding-inline-start: 1.1rem; }
+.res { display: inline-flex; align-items: center; gap: .3rem; font-weight: 700; white-space: nowrap; }
+.res i { font-style: normal; display: inline-flex; justify-content: center; align-items: center; width: 1.35rem; height: 1.35rem; border-radius: 50%; color: #fff; font-size: .8rem; }
+.res-fail i { background: #c62828; }
+.res-pass i { background: #2e7d32; }
+.res-na i { background: #666; }
+.res-fail { color: #a11212; }
+.res-pass { color: #1b5e20; }
+.res-na { color: #555; }
+.bad-summary { display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; list-style: none; }
+.bad-summary li { border: 1px solid #ddd; border-radius: .5rem; padding: .35rem .8rem; background: #fafafa; }
+
+/* الاختبار */
+.quiz-q { border: 2px solid #dcd6c4; border-radius: .6rem; padding: .7rem 1rem 1rem; margin: 0 0 1rem; }
+.quiz-q legend { font-weight: 700; padding: 0 .4rem; font-size: 1.05rem; }
+.quiz-q label { display: flex; gap: .5rem; align-items: flex-start; padding: .35rem .5rem; border-radius: .4rem; cursor: pointer; margin: .15rem 0; }
+.quiz-q label:hover { background: #f4f4f4; }
+.quiz-q input { margin-top: .4rem; width: 1.1rem; height: 1.1rem; }
+.quiz-fb { margin: .4rem 0 0; padding: .4rem .7rem; border-radius: .4rem; font-weight: 700; }
+.quiz-fb.ok { background: #e8f5e9; color: #1b5e20; }
+.quiz-fb.no { background: #fdecea; color: #a11212; }
+.quiz-score { font-size: 1.2rem; font-weight: 700; padding: .6rem 1rem; border-radius: .5rem; background: #14213d; color: #fff; }
+.quiz-progress { height: .7rem; background: #e4e0d4; border-radius: 1rem; overflow: hidden; margin: .3rem 0 1rem; }
+.quiz-progress span { display: block; height: 100%; width: 0; background: #2e7d32; transition: width .3s; }
+
+@media (max-width: 52rem) {
+  .bad-tabs > ul > li.is-current { flex-basis: 100%; }
+  .bad-sub { position: static; flex-direction: column; margin: .25rem 0; white-space: normal; }
+  .bad-sub__row { flex-wrap: wrap; }
+  .bad-sub__row strong, .bad-sub__page, .bad-sub__report { min-width: 0; }
+  body.bad-has-sub #site, body.bad-has-sub .bad-content { margin-top: 1rem; }
+}
+@media print { .bad-top, .bad-layer, .bad-sr, .bad-focus { display: none; } }
